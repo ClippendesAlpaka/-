@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clippendes Alpaka</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0f0f0f;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.4s ease;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #4b8bfd, #00c2ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+      margin-bottom: 60px;
+      letter-spacing: 1px;
+      user-select: none;
+      transition: 0.4s;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      align-items: center;
+      transition: 0.4s ease;
+    }
+
+    button {
+      background: #4b8bfd;
+      border: none;
+      padding: 16px 36px;
+      border-radius: 12px;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 0 15px rgba(75, 139, 253, 0.4);
+    }
+
+    button:hover {
+      background: #3a6cd4;
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(75, 139, 253, 0.6);
+    }
+
+    /* Popup */
+    .popup-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .popup {
+      background: #1a1a1a;
+      padding: 30px 40px;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      position: relative;
+      transform: scale(0.9);
+      transition: 0.2s ease;
+    }
+
+    .popup.active { transform: scale(1); }
+
+    .popup h2 { color: #4b8bfd; font-weight: 800; margin-bottom: 20px; }
+    .popup a { display: block; color: #fff; text-decoration: none; background: #2a2a2a; padding: 10px; border-radius: 8px; margin: 8px 0; transition: 0.3s; word-break: break-all; }
+    .popup a:hover { background: #3a6cd4; }
+    .close { position: absolute; top: 12px; right: 15px; background: none; border: none; color: #888; font-size: 1.5rem; cursor: pointer; transition: 0.3s; }
+    .close:hover { color: #fff; }
+
+    /* Portfolio */
+    .portfolio {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      padding: 40px 20px;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    @keyframes fadeIn { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+
+    .channels { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; max-width: 1000px; }
+    .channel { background:#1a1a1a; border-radius:16px; padding:20px 30px; cursor:pointer; transition:0.3s; font-weight:600; font-size:1.2rem; border:2px solid transparent; }
+    .channel:hover { background:#252525; border-color:#4b8bfd; transform:translateY(-4px); }
+
+    .videos { margin-top: 40px; display: none; flex-direction: column; align-items: center; gap: 20px; width: 100%; }
+    iframe { width:100%; max-width:800px; height:450px; border-radius:12px; border:none; }
+    .alpaka-link { background:#4b8bfd; color:white; text-decoration:none; padding:14px 28px; border-radius:12px; font-weight:600; transition:0.3s; margin-top:20px; }
+    .alpaka-link:hover { background:#3a6cd4; transform:scale(1.05); }
+
+    /* Back-Pfeil */
+    .back { position: fixed; top: 5px; left: 5px; font-size: 3rem; color: #4b8bfd; cursor: pointer; z-index: 999; transition: 0.3s; }
+    .back:hover { color:#3a6cd4; transform:translateX(-4px);}
+  </style>
+</head>
+<body>
+  <!-- Startseite -->
+  <div id="home">
+    <h1>ClippendesAlpaka</h1>
+    <div class="buttons">
+      <button id="btnChannels">Kanäle</button>
+      <button id="btnPortfolio">Portfolio</button>
+    </div>
+  </div>
+
+  <!-- Portfolio -->
+  <div id="portfolio" class="portfolio">
+    <a class="back" id="backBtn">←</a>
+    <h1>Portfolio</h1>
+    <div class="channels">
+      <div class="channel" onclick="showVideos('bytobi')">byTobi</div>
+      <div class="channel" onclick="showVideos('krustiburger')">KrustiBurger</div>
+      <div class="channel" onclick="showVideos('huytastic')">Huytastic</div>
+      <div class="channel" onclick="showVideos('alpaka')">ClippendesAlpaka</div>
+    </div>
+    <div id="videos" class="videos"></div>
+  </div>
+
+  <!-- Popup -->
+  <div class="popup-bg" id="popupBg">
+    <div class="popup" id="popup">
+      <button class="close" id="closeBtn">✕</button>
+      <h2>🌐 Socials</h2>
+      <a href="https://www.youtube.com/@ClippendesAlpaka" target="_blank">YouTube Mainchannel</a>
+      <a href="https://www.youtube.com/@geclipptesalpaka" target="_blank">YouTube Zweitchannel</a>
+      <a href="https://www.instagram.com/clippendesalpaka/" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@editierendes_alpaka" target="_blank">TikTok</a>
+    </div>
+  </div>
+
+  <script>
+    const popupBg = document.getElementById('popupBg');
+    const popup = document.getElementById('popup');
+    const btnChannels = document.getElementById('btnChannels');
+    const closeBtn = document.getElementById('closeBtn');
+    const home = document.getElementById('home');
+    const portfolio = document.getElementById('portfolio');
+    const btnPortfolio = document.getElementById('btnPortfolio');
+    const backBtn = document.getElementById('backBtn');
+
+    // Popup
+    btnChannels.onclick = () => { popupBg.style.display='flex'; setTimeout(()=>popup.classList.add('active'),50); }
+    function closePopup(){ popup.classList.remove('active'); setTimeout(()=>popupBg.style.display='none',200);}
+    closeBtn.onclick = closePopup;
+    window.addEventListener('keydown',e=>{if(e.key==='Escape') closePopup();});
+    popupBg.onclick = e => {if(e.target===popupBg) closePopup();}
+
+    // Portfolio anzeigen
+    btnPortfolio.onclick = () => {
+      home.style.display='none';
+      portfolio.style.display='flex';
+      window.scrollTo(0,0);
+    };
+
+    // Zurück zu Startseite
+    backBtn.onclick = () => {
+      portfolio.style.display='none';
+      home.style.display='flex';
+      window.scrollTo(0,0);
+      // Reset Startseite komplett
+      home.innerHTML = `
+        <h1>ClippendesAlpaka</h1>
+        <div class="buttons">
+          <button id="btnChannels">Kanäle</button>
+          <button id="btnPortfolio">Portfolio</button>
+        </div>
+      `;
+      // Eventlistener Buttons erneut binden
+      document.getElementById('btnChannels').onclick = () => { popupBg.style.display='flex'; setTimeout(()=>popup.classList.add('active'),50); };
+      document.getElementById('btnPortfolio').onclick = () => {
+        home.style.display='none';
+        portfolio.style.display='flex';
+        window.scrollTo(0,0);
+      };
+    };
+
+    // Video-Daten
+    const videoData = {
+      bytobi:["https://www.youtube.com/embed/dv-W8GkW4yM?si=WpXy8q77QdnogFVG","https://www.youtube.com/embed/z1qssaCbelk?si=fl_JG-NsUNZR-cJ1","https://www.youtube.com/embed/synS4Q29XdI?si=yjUy3VcYDeWl7Ysg","https://www.youtube.com/embed/giba4tU8kSQ?si=0ZESFdvC3k0-k2wb"],
+      krustiburger:["https://www.youtube.com/embed/uRyXiFwjaOQ?si=K2rHST6nzL9qu1MB"],
+      huytastic:["https://www.youtube.com/embed/BnfMEIxf26g?start=13"],
+      alpaka:[]
+    };
+
+    function showVideos(channel){
+      const container=document.getElementById("videos");
+      container.innerHTML="";
+      container.style.display="flex";
+      if(channel==="alpaka"){
+        const link=document.createElement("a");
+        link.href="https://www.youtube.com/@ClippendesAlpaka/videos";
+        link.target="_blank";
+        link.className="alpaka-link";
+        link.textContent="🔗 Zum YouTube-Kanal von ClippendesAlpaka";
+        container.appendChild(link);
+      } else {
+        videoData[channel].forEach(link=>{
+          const iframe=document.createElement("iframe");
+          iframe.src=link;
+          container.appendChild(iframe);
+        });
+      }
+    }
+  </script>
+</body>
+</html>
